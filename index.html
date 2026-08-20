@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suraj | Portfolio</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f12;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* Loading */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: #0f0f12;
+      transition: 0.7s;
+    }
+    .loader-name { font-size: 50px; color: #00ffb3; }
+    .loader-bar { width: 200px; height: 5px; background: #333; margin-top: 20px; }
+    .loader-progress { width: 0; height: 100%; background: #00ffb3; animation: load 1.5s forwards; }
+    @keyframes load { to { width: 100%; } }
+    #loader.hide { opacity: 0; visibility: hidden; }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(15,15,18,.92);
+      padding: 15px 7%;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(10px);
+    }
+    .logo { color: #00ffb3; font-size: 26px; font-weight: bold; }
+    .nav-links { display: flex; gap: 18px; list-style: none; }
+    .nav-links a { text-decoration: none; color: white; font-size: 14px; }
+    .nav-links a:hover { color: #00ffb3; }
+    .menu-btn { display: none; font-size: 26px; cursor: pointer; }
+
+    section { padding: 100px 8%; }
+    h2 { color: #00ffb3; margin-bottom: 20px; font-size: 34px; }
+    .subtitle { color: #aaa; margin-bottom: 35px; }
+
+    /* Hero */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 30px;
+      background: radial-gradient(circle at right, #173c35, #0f0f12 55%);
+    }
+    .hero-text { max-width: 650px; }
+    .hero-text h1 { font-size: clamp(45px, 7vw, 80px); line-height: 1.1; }
+    .hero-text h1 span { color: #00ffb3; }
+    .hero-text p { color: #bbb; margin: 20px 0; max-width: 560px; }
+    .btn {
+      display: inline-block; padding: 13px 20px; margin: 8px 8px 8px 0;
+      text-decoration: none; color: #111; background: #00ffb3;
+      border-radius: 5px; font-weight: bold; transition: .3s;
+    }
+    .btn:hover { transform: translateY(-4px); background: white; }
+    .btn-outline { background: transparent; color: white; border: 1px solid #00ffb3; }
+
+    .cube {
+      width: 190px; height: 190px;
+      background: linear-gradient(135deg, #00ffb3, #006b50);
+      display: grid; place-items: center;
+      font-size: 30px; font-weight: bold; color: #0f0f12;
+      transform: rotate(20deg);
+      box-shadow: 20px 20px 0 #0a5744;
+      animation: floating 3s ease-in-out infinite;
+    }
+    @keyframes floating {
+      50% { transform: rotate(35deg) translateY(-25px); }
+    }
+
+    /* Cards */
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .card {
+      background: #1a1a20; border: 1px solid #2a2a32;
+      padding: 25px; border-radius: 12px; transition: .3s;
+    }
+    .card:hover {
+      transform: translateY(-10px) rotateX(4deg);
+      border-color: #00ffb3;
+      box-shadow: 0 15px 30px rgba(0,255,179,.12);
+    }
+    .card h3 { color: #00ffb3; margin-bottom: 10px; }
+    .card p { color: #bbb; font-size: 14px; }
+
+    /* Skills */
+    .skill { margin: 15px 0; }
+    .skill-name { display: flex; justify-content: space-between; }
+    .progress { height: 8px; background: #333; border-radius: 10px; margin-top: 8px; }
+    .progress div { height: 100%; background: #00ffb3; border-radius: 10px; }
+
+    /* Timeline */
+    .timeline { border-left: 2px solid #00ffb3; padding-left: 25px; }
+    .timeline-item { margin-bottom: 35px; position: relative; }
+    .timeline-item::before {
+      content: ""; width: 14px; height: 14px; background: #00ffb3;
+      border-radius: 50%; position: absolute; left: -33px; top: 5px;
+    }
+    .timeline-item small { color: #00ffb3; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .stat { text-align: center; background: #00ffb3; color: #111; padding: 30px 10px; border-radius: 10px; }
+    .stat h3 { font-size: 35px; }
+
+    /* Contact */
+    form { max-width: 650px; }
+    input, textarea {
+      width: 100%; margin: 10px 0 18px; padding: 13px;
+      border-radius: 5px; border: 1px solid #444;
+      background: #1a1a20; color: white;
+    }
+    .message { margin-top: 15px; color: #00ffb3; }
+
+    footer { text-align: center; padding: 25px; background: #09090b; color: #aaa; }
+
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 60px; left: 0;
+        width: 100%; background: #17171c; flex-direction: column;
+        padding: 20px 7%;
+      }
+      .nav-links.active { display: flex; }
+      #home { flex-direction: column; justify-content: center; text-align: center; }
+      .grid, .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 500px) {
+      section { padding: 80px 6%; }
+      .grid, .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loader">
+    <div class="loader-name">SURAJ.</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+
+  <nav>
+    <div class="logo">SURAJ.</div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div class="hero-text">
+      <p style="color:#00ffb3;">FRONTEND DEVELOPER</p>
+      <h1>Hi, I'm <span>Suraj</span><br>Creative Web Developer</h1>
+      <p>I create modern, responsive, and attractive websites for phones, tablets, and laptops.</p>
+      <a href="#projects" class="btn">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Let's Work Together</a>
+      <p>GitHub • LinkedIn • Instagram</p>
+    </div>
+    <div class="cube">CODE<br>CREATE</div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="subtitle">A short introduction about yourself.</p>
+    <div class="grid">
+      <div class="card"><h3>Ashish</h3><p>Passionate frontend developer who enjoys creating smooth and user-friendly websites.</p></div>
+      <div class="card"><h3>Education</h3><p>Add your school, college, course, or learning background here.</p></div>
+      <div class="card"><h3>What I Do</h3><p>Responsive websites, landing pages, portfolios, UI design, and frontend development.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>HTML / CSS</h3>
+        <div class="skill"><div class="skill-name"><span>HTML</span><span>90%</span></div><div class="progress"><div style="width:90%"></div></div></div>
+        <div class="skill"><div class="skill-name"><span>CSS</span><span>85%</span></div><div class="progress"><div style="width:85%"></div></div></div>
+      </div>
+      <div class="card">
+        <h3>JavaScript</h3>
+        <div class="skill"><div class="skill-name"><span>JavaScript</span><span>75%</span></div><div class="progress"><div style="width:75%"></div></div></div>
+        <p>Interactive elements, forms, menu, counters, and animations.</p>
+      </div>
+      <div class="card">
+        <h3>UI / UX</h3>
+        <div class="skill"><div class="skill-name"><span>Design</span><span>80%</span></div><div class="progress"><div style="width:80%"></div></div></div>
+        <p>Clean layouts, colors, mobile responsiveness, and user-friendly interfaces.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h2>My Journey</h2>
+    <div class="timeline">
+      <div class="timeline-item"><small>2022</small><h3>Started Learning</h3><p>Started learning HTML, CSS, and website design.</p></div>
+      <div class="timeline-item"><small>2023</small><h3>Built Projects</h3><p>Created landing pages, clone websites, and small frontend projects.</p></div>
+      <div class="timeline-item"><small>2024 - Present</small><h3>Growing as Developer</h3><p>Learning JavaScript, UI/UX, animations, and building better projects.</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Portfolio Website</h3><p>Personal responsive portfolio with animation.</p>
+        <p><b>HTML · CSS · JavaScript</b></p>
+        <br><a href="#" class="btn">Live Demo</a><a href="#" class="btn btn-outline">GitHub</a>
+      </div>
+      <div class="card">
+        <h3>Food Website</h3><p>Modern restaurant or food delivery landing page.</p>
+        <p><b>HTML · CSS · Responsive</b></p>
+        <br><a href="#" class="btn">Live Demo</a><a href="#" class="btn btn-outline">GitHub</a>
+      </div>
+      <div class="card">
+        <h3>Dashboard UI</h3><p>Simple dashboard interface with cards and charts.</p>
+        <p><b>JavaScript · UI Design</b></p>
+        <br><a href="#" class="btn">Live Demo</a><a href="#" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="card"><h3>Web Development</h3><p>Complete responsive websites for businesses and personal brands.</p></div>
+      <div class="card"><h3>Frontend Development</h3><p>Clean HTML, CSS, JavaScript, and responsive layouts.</p></div>
+      <div class="card"><h3>UI / UX Design</h3><p>Simple, modern, attractive website designs.</p></div>
+      <div class="card"><h3>Landing Pages</h3><p>High-converting landing pages and portfolio websites.</p></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2>Achievements</h2>
+    <div class="stats">
+      <div class="stat"><h3 class="counter" data-target="12">0</h3><p>Projects</p></div>
+      <div class="stat"><h3 class="counter" data-target="8">0</h3><p>Skills</p></div>
+      <div class="stat"><h3 class="counter" data-target="4">0</h3><p>Certificates</p></div>
+      <div class="stat"><h3 class="counter" data-target="500">0</h3><p>Learning Hours</p></div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="card">
+      <h3>“Ashish creates clean and modern websites with great attention to detail.”</h3>
+      <p>— Client Name / Future Client</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Work Together</h2>
+    <p class="subtitle">Fill this form. It will validate locally but does not send an email.</p>
+
+    <form id="contactForm">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Your Name">
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="your@email.com">
+
+      <label>Message</label>
+      <textarea id="message" rows="5" placeholder="Tell me about your project"></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+      <p id="formMessage" class="message"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 Ashish. Made with HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <script>
+    window.addEventListener("load", function () {
+      setTimeout(() => document.getElementById("loader").classList.add("hide"), 1500);
+    });
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    const counters = document.querySelectorAll(".counter");
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute("data-target");
+          let count = 0;
+          const speed = Math.max(10, Math.floor(1000 / target));
+
+          const updateCounter = () => {
+            count += 1;
+            counter.innerText = count + "+";
+            if (count < target) setTimeout(updateCounter, speed);
+          };
+
+          updateCounter();
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const output = document.getElementById("formMessage");
+
+      if (name === "" || email === "" || message.length < 10) {
+        output.style.color = "#ff8a65";
+        output.innerText = "Please fill all fields correctly. Message should be at least 10 characters.";
+        return;
+      }
+
+      output.style.color = "#00ffb3";
+      output.innerText = "Thanks " + name + "! Your message is validated. This demo does not send an email yet.";
+      this.reset();
+    });
+
+    // ===== PREMIUM INTERACTIONS =====
+
+// 1. Mobile menu toggle
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    // Menu link click ke baad mobile menu close
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+        });
+    });
+}
+
+
+// 2. Scroll reveal animation
+const revealElements = document.querySelectorAll(
+    "section, .card, .project, .skill, .stat"
+);
+
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-show");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});
+
+
+// 3. Navbar scroll effect
+const navbar = document.querySelector("nav");
+
+window.addEventListener("scroll", () => {
+    if (!navbar) return;
+
+    if (window.scrollY > 50) {
+        navbar.classList.add("nav-scrolled");
+    } else {
+        navbar.classList.remove("nav-scrolled");
+    }
+});
+  </script>
+</body>
+</html>
